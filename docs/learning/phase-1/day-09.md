@@ -136,7 +136,7 @@ Typecheck `apps/api` thoát 0. Mục 14 không chứa authorization code hay ID 
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

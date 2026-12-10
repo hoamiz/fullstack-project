@@ -169,7 +169,7 @@ Typecheck API: `npm run typecheck` trong `apps/api`.
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

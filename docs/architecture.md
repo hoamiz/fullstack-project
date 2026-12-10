@@ -1,6 +1,6 @@
 # Giới thiệu & kiến trúc tổng quan
 
-Cập nhật: 2026-10-27
+Cập nhật: 2026-11-27
 
 ## Giới thiệu dự án
 
@@ -13,8 +13,8 @@ Mục tiêu không chỉ là có code chạy được, mà hiểu luồng reques
 Tài liệu liên quan:
 
 - `CONTEXT.md` — trạng thái hiện tại, lệnh chạy
-- `ROADMAP.md` — lịch Phase 1 và quyết định đã chốt
-- `docs/learning/` — bài học từng ngày
+- `ROADMAP.md` — lịch Phase 1–6
+- `docs/learning/` — bài học theo phase, mục lục ở `docs/learning/README.md`
 
 ## Kiến trúc hiện tại
 
@@ -53,9 +53,9 @@ API lỗi hoặc tắt → `app/projects/error.tsx` (nút Thử lại). Database
 - Ba slug mẫu: `next-notes`, `ui-lab`, `api-sketch`.
 - Migration: `npm run db:migrate`. Không chạy lại seed khi đã có dữ liệu thật.
 
-### Chưa có trên kiến trúc hiện tại
+### Đã có sau Phase 1
 
-Auth, session, role, admin UI, analytics, tạo/sửa project qua UI, test tự động, CI/CD.
+Auth, session, role, trang admin, analytics, tạo project và publish/ẩn. Sửa nội dung, xóa, và thứ tự là bài Phase 2, chưa code. Ảnh và rich text không nằm trong Phase 2–6.
 
 ## Kiến trúc hướng tới
 
@@ -100,7 +100,7 @@ flowchart TB
 - Validation: Zod ở UI và API; **API là nơi quyết định cuối**.
 - Guest = không có session (không có dòng user guest).
 - Admin đầu tiên: script local, không có API public nâng quyền.
-- Phase 1 có **tạo** project (slug, title, description, draft/published) và publish/hide. Sửa/xóa/ảnh/rich text → Phase 2.
+- Phase 1 có **tạo** project (slug, title, description, draft/published) và publish/hide. Sửa, xóa, thứ tự: bài Phase 2. Phân trang, plan, transaction audit: Phase 3. Component và a11y: Phase 4. Rà CSRF và lỗi: Phase 5. CI và checklist deploy: Phase 6. Ảnh và rich text chưa có bài.
 
 ### Vì sao tách FE và API
 

@@ -1,9 +1,10 @@
 "use client";
+import { TextField } from "@/components/text-field";
 import { apiFetch } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function CreateProject() {
+export default function CreateProject({ fetchMe }: { fetchMe: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const [showCreateProject, setShowCreateProject] = useState(false);
   const router = useRouter();
@@ -28,6 +29,7 @@ export default function CreateProject() {
     if (response.ok) {
       setShowCreateProject(false);
       setError(null);
+      fetchMe();
       router.replace("/admin/projects");
     } else {
       const error = await response.json();
@@ -65,22 +67,25 @@ export default function CreateProject() {
         >
           <h1 className="text-2xl font-bold">Create Project</h1>
           <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-            <label htmlFor="title">Title</label>
-            <input
+            <TextField
+              id="title"
               type="text"
+              label="Title"
               name="title"
               placeholder="Title"
               className="border border-gray-200 rounded-md p-2"
             />
-            <label htmlFor="slug">Slug</label>
-            <input
+            <TextField
+              id="slug"
               type="text"
+              label="Slug"
               name="slug"
               placeholder="Slug"
               className="border border-gray-200 rounded-md p-2"
             />
             <label htmlFor="description">Description</label>
             <textarea
+              id="description"
               name="description"
               placeholder="Description"
               className="border border-gray-200 rounded-md p-2"

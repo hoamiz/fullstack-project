@@ -250,7 +250,7 @@ Không sửa `app/login/page.tsx` hôm nay. Form `/signup` vẫn 403 nếu bấm
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

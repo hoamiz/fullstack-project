@@ -137,7 +137,7 @@ Bấm nút khi đã cấu hình: trình duyệt tới trang Google. Bạn có th
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

@@ -1,0 +1,19 @@
+---
+description: Viết bản ôn tong-hop.md khi một phase học vừa đóng
+alwaysApply: true
+---
+
+# Bản ôn sau khi đóng phase
+
+Khi ngày đối chiếu của một phase được đánh dấu đạt và «Chưa xong» trống, viết `docs/learning/phase-N/tong-hop.md` trong cùng lần sửa nếu file đó chưa có.
+
+- Viết theo `docs/learning/phase-2/tong-hop.md`. Mỗi mục đứng một mình: lời thường, luồng hoặc đoạn ngắn, một câu «nếu bỏ», một câu hỏi và đáp án.
+- Chỉ dùng số đã có trong mục 14 của phase đó. Không bịa count. Không dán `DATABASE_URL`, cookie, hash, hay secret.
+- Gắn link trong `docs/learning/README.md` ở dòng phase vừa đóng.
+- Câu cuối của `tong-hop.md` phase trước trỏ sang file mới.
+- Thêm một gạch trong `CONTEXT.md`. Không bắt đầu phase kế.
+- Phase chưa đạt thì không viết file này.
+
+```markdown
+- 2026-12-03: Thêm `docs/learning/phase-3/tong-hop.md`. Phase 3 đóng. Ngày 25 chưa làm.
+```

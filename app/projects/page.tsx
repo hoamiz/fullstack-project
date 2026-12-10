@@ -10,15 +10,18 @@ export const metadata: Metadata = {
 };
 
 async function ProjectList() {
-  const projects = await getProjects();
-
+  const { projects, total } = await getProjects();
   return (
     <ul className="flex flex-col gap-4">
-      {projects.map((project) => (
-        <li key={project.slug}>
-          <ProjectCard project={project} />
-        </li>
-      ))}
+      {total > 0 ? (
+        projects.map((project) => (
+          <li key={project.slug}>
+            <ProjectCard project={project} />
+          </li>
+        ))
+      ) : (
+        <li className="text-zinc-600 dark:text-zinc-400">Không có project</li>
+      )}
     </ul>
   );
 }

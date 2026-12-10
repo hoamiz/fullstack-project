@@ -28,11 +28,24 @@ export async function requireAdmin(
   next();
 }
 
-export async function getAdminProject(
+export async function getAdminProjects(
+  offset: number,
+  limit: number,
 ): Promise<Project[] | undefined> {
-  const result = await pool.query<Project>(`
-    SELECT slug, title, summary, description, stack, year, status
+  const result = await pool.query<Project>(
+    `
+    SELECT id, sort_order, slug, title, summary, description, stack, year, status
     FROM projects
-    ORDER BY id`);
+    ORDER BY sort_order , id
+    LIMIT $1 OFFSET $2`,
+    [limit, offset],
+  );
   return result.rows;
+}
+
+export async function getAdminProjectsCount(): Promise<number> {
+  const result = await pool.query<{ total: number }>(
+    `SELECT COUNT(*)::int AS total FROM projects`,
+  );
+  return result.rows[0].total;
 }

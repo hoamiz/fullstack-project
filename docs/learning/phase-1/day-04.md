@@ -31,7 +31,7 @@ X-CSRF-Token: <cùng giá trị csrf>
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

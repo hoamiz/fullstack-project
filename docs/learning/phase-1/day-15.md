@@ -62,7 +62,7 @@ Google: nếu Ngày 9 chưa tự bấm hủy và chưa liên kết email, tiêu 
 
 ### Bước 1. Đọc mục 14 từng ngày
 
-Mở `docs/learning/day-01.md` đến `day-14.md`, phần báo cáo. Ngày nào còn «điền khi review» hoặc «Chưa xong» có việc thì ghi vào mục 14 của Ngày 15 là nợ Phase 1. Không sửa lịch sử cho đẹp nếu việc chưa xảy ra.
+Mở `docs/learning/phase-1/day-01.md` đến `day-14.md`, phần báo cáo. Ngày nào còn «điền khi review» hoặc «Chưa xong» có việc thì ghi vào mục 14 của Ngày 15 là nợ Phase 1. Không sửa lịch sử cho đẹp nếu việc chưa xảy ra.
 
 ### Bước 2. Chạy ba lệnh
 
@@ -88,7 +88,7 @@ Nếu một dòng trong `CONTEXT.md` nói Ngày 5 chưa code trong khi Ngày 5 �
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69). Ngày 15 chỉ sửa file nếu một tiêu chí fail.
+Quy ước: [README.md](../README.md#cách-đọc-mục-69). Ngày 15 chỉ sửa file nếu một tiêu chí fail.
 
 ---
 

@@ -43,7 +43,7 @@ Detail thêm cùng điều kiện: `WHERE slug = $1 AND status = 'published'`. K
 
 ## Cách đọc mục 6–9
 
-Quy ước chung (mọi ngày): [README.md](README.md#cách-đọc-mục-69).
+Quy ước chung (mọi ngày): [README.md](../README.md#cách-đọc-mục-69).
 
 Ngày 1: DB có `status` → API lọc `published` → FE không đổi contract. Lớp không sửa file → brief, không checklist.
 

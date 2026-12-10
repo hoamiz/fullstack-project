@@ -42,7 +42,8 @@ export async function getLatestAnalyticsPeriod() {
 export async function getTotalPageViews(started_at: Date) {
   try {
     const result = await pool.query(
-      `SELECT count(*)::int AS total
+      `
+      SELECT count(*)::int AS total
       FROM page_views
       WHERE created_at >= $1`,
       [started_at.toISOString()],

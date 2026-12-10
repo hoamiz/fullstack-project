@@ -28,7 +28,7 @@ Form → `safeParse` → lỗi field / hoặc POST JSON → 201 success / 409 em
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

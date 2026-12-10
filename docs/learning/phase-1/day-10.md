@@ -81,7 +81,7 @@ Typecheck `apps/api` nếu có sửa router. Nếu hôm nay chỉ thêm link, gh
 
 ## Cách đọc mục 6–9
 
-Quy ước: [README.md](README.md#cách-đọc-mục-69).
+Quy ước: [README.md](../README.md#cách-đọc-mục-69).
 
 ---
 

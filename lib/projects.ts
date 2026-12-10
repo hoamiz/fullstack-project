@@ -7,10 +7,15 @@ export type Project = {
   year: number;
   status: "draft" | "published";
 };
-
+export type ProjectsResponse = {
+  projects: Project[];
+  offset: number;
+  limit: number;
+  total: number;
+};
 export const apiUrl = process.env.API_URL ?? "http://localhost:4000";
 
-export async function getProjects(): Promise<Project[]> {
+export async function getProjects(): Promise<ProjectsResponse> {
   const response = await fetch(`${apiUrl}/projects`, { cache: "no-store" });
 
   if (!response.ok) {

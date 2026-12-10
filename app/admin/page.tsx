@@ -78,7 +78,7 @@ const AdminPage = () => {
     };
   }, [router]);
   return (
-    <div>
+    <div className="w-full max-w-full flex flex-col gap-2 flex-wrap">
       {error && (
         <div className="text-red-500">
           {error}
@@ -90,7 +90,7 @@ const AdminPage = () => {
         </div>
       )}
       {analytics && (
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto w-full max-w-full">
           {analytics.byDay.length > 0 && (
             <div className="flex flex-row gap-2 justify-between items-center">
               <table className="w-full">
@@ -146,16 +146,18 @@ const AdminPage = () => {
               </div>
             </div>
           )}
-          {analytics.projects.map((project: Project) => (
-            <div
-              key={project.slug}
-              className="flex flex-row gap-2 w-md mx-auto justify-between items-center h-12 border-b border-gray-200"
-            >
-              <h2 className="text-xl font-bold">{project.title}</h2>
-              <p className="text-sm text-gray-500">{project.slug}</p>
-              <p className="text-sm text-gray-500">{project.status}</p>
-            </div>
-          ))}
+          <div className="flex flex-col gap-2 w-full max-w-full flex-wrap">
+            {analytics.projects.map((project: Project) => (
+              <div
+                key={project.slug}
+                className="flex flex-row gap-2 max-w-md w-full mx-auto justify-between items-center h-12 border-b border-gray-200"
+              >
+                <h2 className="text-xl font-bold">{project.title}</h2>
+                <p className="text-sm text-gray-500">{project.slug}</p>
+                <p className="text-sm text-gray-500">{project.status}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

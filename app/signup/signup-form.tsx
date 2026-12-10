@@ -1,5 +1,7 @@
 "use client";
 
+import { FormError } from "@/components/form-error";
+import { TextField } from "@/components/text-field";
 import { apiFetch } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -39,7 +41,13 @@ export default function SignupForm() {
     confirmPassword: "",
   });
   const router = useRouter();
-  const [errorMessage, setErrorMessage] = useState<string[]>([]);
+  const [errorMessage, setErrorMessage] = useState<Record<string, string[]>>({
+    name: [],
+    email: [],
+    password: [],
+    confirmPassword: [],
+    error: [],
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -56,13 +64,31 @@ export default function SignupForm() {
     if (!safeParse.success) {
       const errorParsed = JSON.parse(safeParse.error.message);
       const errorMessage = errorParsed.map(
-        (error: { message: string }) => error.message,
+        (error: { message: string; path: string }) => {
+          return { message: error.message, path: error.path };
+        },
       );
-      console.log("zod error", errorMessage);
-      setErrorMessage(errorMessage);
+      setErrorMessage(
+        errorMessage.reduce(
+          (
+            acc: Record<string, string[]>,
+            error: { path: string; message: string },
+          ) => {
+            const key = error.path;
+
+            if (!acc[key]) {
+              acc[key] = [];
+            }
+            acc[key].push(error.message);
+            return acc;
+          },
+          {},
+        ),
+      );
+      console.log("errorMessage", errorMessage);
       return;
     }
-    setErrorMessage([]);
+    setErrorMessage({});
     try {
       setIsSubmitting(true);
       const response = await apiFetch(`/auth/register`, {
@@ -71,8 +97,7 @@ export default function SignupForm() {
       });
       if (!response.ok) {
         const errorData = await response.json();
-        console.error(errorData);
-        setErrorMessage([errorData.error]);
+        setErrorMessage({ error: [errorData.error] });
         setIsSubmitting(false);
         return;
       }
@@ -83,10 +108,10 @@ export default function SignupForm() {
     } catch (error: unknown) {
       if (error instanceof Error) {
         console.error(error.message);
-        setErrorMessage([error.message]);
+        setErrorMessage({ error: [error.message] });
         setIsSubmitting(false);
       } else {
-        setErrorMessage(["Lỗi khi đăng ký"]);
+        setErrorMessage({ error: ["Lỗi khi đăng ký"] });
         setIsSubmitting(false);
       }
       return;
@@ -95,57 +120,95 @@ export default function SignupForm() {
   return (
     <form className="flex flex-col gap-2" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-2">
-        <label htmlFor="name" className="text-white">
-          Tên
-        </label>
-        <input
+        <TextField
+          id="name"
+          label="Tên"
           className="bg-zinc-800 text-white p-2 rounded-md"
           type="text"
-          id="name"
           name="name"
           value={formData.name}
           onChange={handleChange}
+          hasError={
+            errorMessage.name && errorMessage.name.length > 0
+              ? "name-error"
+              : ""
+          }
         />
+        {errorMessage.name && errorMessage.name.length > 0 ? (
+          <FormError id="name-error" message={errorMessage.name.join("\n ")} />
+        ) : null}
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="email" className="text-white">
-          Email:
-        </label>
-        <input
+        <TextField
+          id="email"
+          label="Email"
           className="bg-zinc-800 text-white p-2 rounded-md"
           type="email"
-          id="email"
           name="email"
           value={formData.email}
           onChange={handleChange}
+          hasError={
+            errorMessage.email && errorMessage.email.length > 0
+              ? "email-error"
+              : ""
+          }
         />
+        {errorMessage.email && errorMessage.email.length > 0 ? (
+          <FormError
+            id="email-error"
+            message={errorMessage.email.join("\n ")}
+          />
+        ) : null}
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="password" className="text-white">
-          Mật khẩu:
-        </label>
-        <input
+        <TextField
+          id="password"
+          label="Mật khẩu"
           className="bg-zinc-800 text-white p-2 rounded-md"
           type="password"
-          id="password"
           name="password"
           value={formData.password}
           onChange={handleChange}
+          hasError={
+            errorMessage.password && errorMessage.password.length > 0
+              ? "password-error"
+              : ""
+          }
         />
+        {errorMessage.password && errorMessage.password.length > 0 ? (
+          <FormError
+            id="password-error"
+            message={errorMessage.password.join("\n ")}
+          />
+        ) : null}
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="confirmPassword" className="text-white">
-          Xác nhận mật khẩu:
-        </label>
-        <input
+        <TextField
+          id="confirmPassword"
+          label="Xác nhận mật khẩu"
           className="bg-zinc-800 text-white p-2 rounded-md"
           type="password"
-          id="confirmPassword"
           name="confirmPassword"
           value={formData.confirmPassword}
           onChange={handleChange}
+          hasError={
+            errorMessage.confirmPassword &&
+            errorMessage.confirmPassword.length > 0
+              ? "confirmPassword-error"
+              : ""
+          }
         />
+        {errorMessage.confirmPassword &&
+        errorMessage.confirmPassword.length > 0 ? (
+          <FormError
+            id="confirmPassword-error"
+            message={errorMessage.confirmPassword.join("\n ")}
+          />
+        ) : null}
       </div>
+      {errorMessage.error && errorMessage.error.length > 0 ? (
+        <FormError id="error-message" message={errorMessage.error[0]} />
+      ) : null}
       <button
         className="bg-blue-500 text-white p-2 rounded-md"
         type="submit"
@@ -153,13 +216,6 @@ export default function SignupForm() {
       >
         {isSubmitting ? "Đang đăng ký..." : "Đăng ký"}
       </button>
-      {errorMessage.length > 0 ? (
-        <div className="text-red-500 text-md" role="status" aria-live="polite">
-          {errorMessage.map((error) => (
-            <p key={error}>{error}</p>
-          ))}
-        </div>
-      ) : null}
       <Link
         href="/login"
         className="text-white text-md underline hover:text-gray-300"

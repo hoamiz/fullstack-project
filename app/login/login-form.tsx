@@ -1,4 +1,6 @@
 "use client";
+import { FormError } from "@/components/form-error";
+import { TextField } from "@/components/text-field";
 import { apiFetch } from "@/lib/api";
 import { apiUrl } from "@/lib/projects";
 import Link from "next/link";
@@ -78,43 +80,40 @@ export default function LoginForm() {
     <div className="flex flex-col gap-2">
       <form className="flex flex-col gap-2" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-white">
-            Email
-          </label>
-          <input
-            type="email"
+          <TextField
             id="email"
+            label="Email"
+            type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="Email"
             className="text-black p-2 rounded-md bg-gray-200"
+            hasError={errorMessage.length > 0 ? "email-error" : ""}
           />
+          {errorMessage.length > 0 ? (
+            <FormError id="email-error" message={errorMessage} />
+          ) : null}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="password" className="text-white">
-            Mật khẩu
-          </label>
-          <input
+          <TextField
+            label="Mật khẩu"
+            id="password"
             className="text-black p-2 rounded-md bg-gray-200"
             type="password"
-            id="password"
             name="password"
             placeholder="Mật khẩu"
             value={formData.password}
             onChange={handleChange}
+            hasError={errorMessage.length > 0 ? "password-error" : ""}
           />
+          {errorMessage.length > 0 ? (
+            <FormError id="password-error" message={errorMessage} />
+          ) : null}
         </div>
-        {errorMessage.length > 0 ? (
-          <div
-            className="text-red-500 text-md"
-            role="status"
-            aria-live="polite"
-          >
-            <p>{errorMessage}</p>
-          </div>
+        {googleError ? (
+          <FormError key="google-error" message={googleError} />
         ) : null}
-        {googleError && <div className="text-red-500">{googleError}</div>}
         <button type="submit" className="bg-blue-500 text-white p-2 rounded-md">
           Đăng nhập
         </button>

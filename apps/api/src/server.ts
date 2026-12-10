@@ -60,6 +60,7 @@ app.use(
 app.use(cookieParser());
 
 app.use(express.json({ limit: "20kb" }));
+
 app.use((req, res, next) => {
   if (!req.cookies.csrf) {
     const token = randomBytes(32).toString("hex");
@@ -92,7 +93,7 @@ app.use("/admin", adminRouter);
 app.use("/auth", authRouter);
 app.use("/analytics", analyticsRouter);
 
-const handleError: ErrorRequestHandler = (error, _req, res) => {
+const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   console.error(error);
   res.status(503).json({ error: "Không đọc được database" });
 };

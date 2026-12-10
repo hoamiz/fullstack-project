@@ -43,7 +43,7 @@ Body tối thiểu: `name`, `email`, `password` (≥ 12 ký tự, có chữ và 
 
 ## Cách đọc mục 6–9
 
-Quy ước chung: [README.md](README.md#cách-đọc-mục-69). Lớp không sửa file → brief, không checklist.
+Quy ước chung: [README.md](../README.md#cách-đọc-mục-69). Lớp không sửa file → brief, không checklist.
 
 ---
 
