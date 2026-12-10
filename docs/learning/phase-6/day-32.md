@@ -60,7 +60,7 @@ Quy ước: [../README.md](../README.md#cách-đọc-mục-69).
 
 ### Task checklist — mục 6
 
-- [ ] Đọc workflow và không thấy secret.
+- [x] Đọc workflow và không thấy secret.
 
 ---
 
@@ -80,8 +80,8 @@ Typecheck là một bước. CI không mở server và không nối Neon.
 
 ### Task checklist — Backend
 
-- [ ] Bước typecheck có trong workflow.
-- [ ] Không có `db:setup` trong workflow.
+- [x] Bước typecheck có trong workflow.
+- [x] Không có `db:setup` trong workflow.
 
 ---
 
@@ -91,7 +91,7 @@ CI không đụng database.
 
 ### Task checklist — PostgreSQL
 
-- [ ] Workflow không có `DATABASE_URL` thật.
+- [x] Workflow không có `DATABASE_URL` thật.
 
 ---
 
@@ -120,15 +120,18 @@ CI không đụng database.
 
 ## 14. Báo cáo hoàn thành
 
-Lần 1, 2026-12-10. Chưa đạt.
+Lần 3, 2026-12-10. Chưa đạt.
 
-- Đã sửa file: chưa có `.github/workflows/ci.yml`. Repo không có file `.yml`.
-- Lệnh đã chạy và kết quả: GitHub Actions của `hoamiz/fullstack-project` trả `total_count` 0. Không có URL lần chạy. Không bịa exit. `apps/api/package-lock.json` có mặt, nên khi viết CI cần `npm ci` cả ở root và trong `apps/api`.
+- Đã sửa file: `.github/workflows/ci.yml`, chuyển từ `lib/.github/workflows/ci.yml`.
+- Lệnh đã chạy và kết quả: Lần đẩy `bfb6e85..538fc64` Actions workflows và runs `total_count` 0. Lần này chuyển file ra gốc repo. URL lần chạy chưa có. Không bịa exit.
+- Đã fix:
+  - Có một file tên `ci.yml` trên git.
+  - File có `push`, `pull_request` vào `main`, `npm ci` ở root, `npm ci` trong `apps/api`, lint, typecheck, build.
+  - Đọc file không thấy `DATABASE_URL`, `postgres://`, mật khẩu, hay `db:setup`.
+  - File nằm ở `.github/workflows/ci.yml`.
 - Chưa xong:
-  - Chưa có workflow cho `push` và `pull_request` vào `main`.
-  - Chưa có bước checkout, setup Node, `npm ci`, typecheck, lint, build.
+  - Chưa có URL lần chạy sau khi chuyển file.
   - Chưa thử job đỏ.
-  - Mục 6 chưa đọc được file.
 
 ## 15. Ngày kế
 
