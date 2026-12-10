@@ -95,7 +95,7 @@ Ba bài trong `phase-5/`. Ngày 29–31 đạt. Phase 5 đóng. Bản ôn: [phas
 
 ## Phase 6
 
-Hai bài trong `phase-6/`. Ngày 32 lần 3 chưa đạt. Ngày 33 chưa làm. Cần Phase 5 đạt. Ngày 33 không tạo host.
+Hai bài trong `phase-6/`. Ngày 32 lần 3 chưa đạt: job `ci` xanh, chưa thử job đỏ. Ngày 33 chưa làm. Cần Phase 5 đạt. Ngày 33 không tạo host.
 
 | Ngày | File | Chủ đề |
 | --- | --- | --- |

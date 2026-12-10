@@ -70,7 +70,7 @@ Quy ước: [../README.md](../README.md#cách-đọc-mục-69).
 
 ### Task checklist — Frontend
 
-- [ ] Job xanh có bước build, hoặc mục 14 ghi lỗi build và tên biến còn thiếu.
+- [x] Job xanh có bước build, hoặc mục 14 ghi lỗi build và tên biến còn thiếu.
 
 ---
 
@@ -99,12 +99,12 @@ CI không đụng database.
 
 ### Task checklist — Kiểm tra tổng
 
-- [ ] Có URL lần chạy Actions.
-- [ ] Job xanh, hoặc «Chưa xong» ghi lệnh đỏ.
+- [x] Có URL lần chạy Actions.
+- [x] Job xanh, hoặc «Chưa xong» ghi lệnh đỏ.
 
 ## 11. Checklist tổng
 
-- [ ] Mục 6–10 đạt.
+- [x] Mục 6–10 đạt.
 
 ## 12. Câu hỏi ôn
 
@@ -123,14 +123,14 @@ CI không đụng database.
 Lần 3, 2026-12-10. Chưa đạt.
 
 - Đã sửa file: `.github/workflows/ci.yml`, chuyển từ `lib/.github/workflows/ci.yml`.
-- Lệnh đã chạy và kết quả: Lần đẩy `bfb6e85..538fc64` Actions workflows và runs `total_count` 0. Lần này chuyển file ra gốc repo. URL lần chạy chưa có. Không bịa exit.
+- Lệnh đã chạy và kết quả: Đẩy `538fc64..70d42a5` `HEAD -> main`. Lần chạy [48510274282](https://github.com/hoamiz/fullstack-project/actions/runs/48510274282), workflow `ci`, file `.github/workflows/ci.yml`, nhánh `main`, commit `70d42a5`. Kết luận `SUCCESS`, 1 phút 30 giây. API Actions bị rate limit nên không lấy `total_count`. Không bịa exit số.
 - Đã fix:
   - Có một file tên `ci.yml` trên git.
   - File có `push`, `pull_request` vào `main`, `npm ci` ở root, `npm ci` trong `apps/api`, lint, typecheck, build.
   - Đọc file không thấy `DATABASE_URL`, `postgres://`, mật khẩu, hay `db:setup`.
   - File nằm ở `.github/workflows/ci.yml`.
+  - Có URL lần chạy. Job kết luận `SUCCESS`.
 - Chưa xong:
-  - Chưa có URL lần chạy sau khi chuyển file.
   - Chưa thử job đỏ.
 
 ## 15. Ngày kế

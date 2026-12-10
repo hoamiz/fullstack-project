@@ -7,7 +7,7 @@ Cập nhật: 2026-12-10
 1. Kiến trúc: `docs/architecture.md`
 2. Lịch Phase 1: `ROADMAP.md`
 3. Bài học: `docs/learning/README.md` → ngày hiện tại
-4. **Tiến độ:** Ngày 1–31 **đạt**. Phase 1 đóng. Phase 2 đối chiếu xong. Phase 3 đóng. Phase 4 đóng. Ngày 25 đạt: ô dùng chung. Ngày 26 đạt: nhãn và chữ lỗi. Ngày 27 đạt: ba trang ở 375px không tràn. Ngày 28 đạt: bảy tiêu chí. Ngày 29 đạt: bảy dòng bảng đúng. Ôn 1–3 chốt. Login từ máy này có thể 429 đến hết cửa sổ 15 phút. Ngày 30 đạt: `throw=1` là 503 đúng câu. Stack ở log. Ngày 31 đạt: tám tiêu chí. Phase 5 đóng. Ngày 32 lần 3 chưa đạt: workflow nằm ở `.github/workflows/ci.yml`. Chưa có URL lần chạy. Bài nằm trong `docs/learning/phase-1/` … `phase-6/`.
+4. **Tiến độ:** Ngày 1–31 **đạt**. Phase 1 đóng. Phase 2 đối chiếu xong. Phase 3 đóng. Phase 4 đóng. Ngày 25 đạt: ô dùng chung. Ngày 26 đạt: nhãn và chữ lỗi. Ngày 27 đạt: ba trang ở 375px không tràn. Ngày 28 đạt: bảy tiêu chí. Ngày 29 đạt: bảy dòng bảng đúng. Ôn 1–3 chốt. Login từ máy này có thể 429 đến hết cửa sổ 15 phút. Ngày 30 đạt: `throw=1` là 503 đúng câu. Stack ở log. Ngày 31 đạt: tám tiêu chí. Phase 5 đóng. Ngày 32 lần 3 chưa đạt: job `ci` kết luận `SUCCESS`, run `48510274282`. Chưa thử job đỏ. Bài nằm trong `docs/learning/phase-1/` … `phase-6/`.
 5. **Cách làm với mentor:** user tự code. «Bắt đầu Ngày N» = giảng theo `docs/learning/phase-P/day-N.md`, không viết code. Ngày 1–15 ở `phase-1`, 16–20 ở `phase-2`, 21–24 ở `phase-3`, 25–28 ở `phase-4`, 29–31 ở `phase-5`, 32–33 ở `phase-6`. Giải thích khi được hỏi. Cuối bài review (tick checklist, mục 14, «Chưa xong»). Chỉ viết code khi user nói rõ «hãy code» hoặc bảo sửa một lỗi cụ thể. Khi review, mỗi lần một câu ôn rồi chờ trả lời.
 6. **Ngày 6 đạt đủ** (2026-11-04, lần 4). Cookie `sid` `maxAge` 7 ngày, `session.expire` khớp 7 ngày. `GET /auth/me` không session thì `return` 401. Form hiện câu 429. Câu ôn 1–3 đã chốt. Login đúng mật khẩu từ localhost đang bị limiter 5 lần / 15 phút cho đến khi hết cửa sổ hoặc restart `npm run dev:api`.
 
@@ -64,6 +64,7 @@ cd apps/api && npm run typecheck
 
 ## Thay đổi gần đây
 
+- 2026-12-10: Job `ci` kết luận `SUCCESS`, 1 phút 30 giây. Run [48510274282](https://github.com/hoamiz/fullstack-project/actions/runs/48510274282), commit `70d42a5`. Chưa thử job đỏ.
 - 2026-12-10: Chuyển `ci.yml` từ `lib/.github/workflows/` ra `.github/workflows/ci.yml`. URL Actions chưa có.
 - 2026-12-10: Review Ngày 32 lần 3, chưa đạt. `lib/.github/workflows/ci.yml` có đủ bước, commit `538fc64`. Actions workflows và runs `total_count` 0. `docs/learning/phase-6/day-32.md`, `CONTEXT.md`.
 - 2026-12-10: Review Ngày 32 lần 2, chưa đạt. `lib/.github/workflows/ci.yml` trống. Actions `total_count` 0. `docs/learning/phase-6/day-32.md`, `CONTEXT.md`.
