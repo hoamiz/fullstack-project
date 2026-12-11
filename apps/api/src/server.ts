@@ -58,10 +58,11 @@ app.use(
 );
 
 app.use(cookieParser());
-// @ts-ignore
+
 app.use(express.json({ limit: "20kb" }));
 
-app.use((req, res, next) => {
+app.use((req, res
+, next) => {
   if (!req.cookies.csrf) {
     const token = randomBytes(32).toString("hex");
     res.cookie("csrf", token, {
