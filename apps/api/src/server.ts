@@ -58,7 +58,6 @@ app.use(
 );
 
 app.use(cookieParser());
-//@ts-ignore
 app.use(express.json({ limit: "20kb" }));
 
 app.use((req, res
